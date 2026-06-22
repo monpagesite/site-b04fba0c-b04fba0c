@@ -1,0 +1,141 @@
+@import url('https://fonts.googleapis.com/css2?family=Black+Ops+One&family=Sarabun:wght@400;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* Brutalist Combat Color Palette */
+  --color-primary: #0A0A0A;
+  --color-secondary: #1A1A1A;
+  --color-accent: #39FF14;
+  --color-danger: #FF4500;
+  --color-surface: #151515;
+  --color-text: #F5F5F5;
+  --color-text-muted: #888888;
+  --color-border: #2A2A2A;
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  
+  body {
+    @apply bg-[#0A0A0A] text-[#F5F5F5];
+    font-family: 'Sarabun', sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Black Ops One', cursive;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  /* Custom scrollbar */
+  ::-webkit-scrollbar {
+    width: 12px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: #0A0A0A;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: #2A2A2A;
+    border: 2px solid #0A0A0A;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: #39FF14;
+  }
+}
+
+@layer utilities {
+  /* Reveal animation for scroll-triggered elements */
+  [data-reveal] {
+    opacity: 0;
+    transform: translateY(2rem);
+    transition: opacity 0.7s ease-out, transform 0.7s ease-out;
+  }
+
+  [data-reveal].animate-reveal {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* Fade-up animation for hero */
+  .animate-fade-up {
+    animation: fadeUp 0.8s ease-out forwards;
+  }
+
+  @keyframes fadeUp {
+    from {
+      opacity: 0;
+      transform: translateY(2rem);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  /* Border width utilities */
+  .border-3 {
+    border-width: 3px;
+  }
+
+  /* Focus visible styles */
+  *:focus-visible {
+    outline: 2px solid #39FF14;
+    outline-offset: 2px;
+  }
+
+  /* Selection color */
+  ::selection {
+    background-color: #39FF14;
+    color: #0A0A0A;
+  }
+}
+
+/* Custom animations */
+@keyframes bounce {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-0.5rem);
+  }
+}
+
+.animate-bounce {
+  animation: bounce 2s ease-in-out infinite;
+}
+
+/* Ensure images don't break layout */
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* Link focus states for accessibility */
+a:focus-visible {
+  outline: 2px solid #39FF14;
+  outline-offset: 2px;
+}
+
+/* Button hover effects */
+button, a[class*="bg-"] {
+  transition: all 0.2s ease-in-out;
+}
+
+/* Prevent text selection on interactive elements */
+button, .select-none {
+  user-select: none;
+  -webkit-user-select: none;
+}
